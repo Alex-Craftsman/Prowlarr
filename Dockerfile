@@ -1,5 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
+ENV NuGetAudit=false
+
 WORKDIR /src
 COPY . .
 RUN ./build.sh --backend --runtime linux-musl-x64 --framework net10.0
